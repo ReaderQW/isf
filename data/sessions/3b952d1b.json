@@ -1,0 +1,36 @@
+{
+  "session_id" : "3b952d1b",
+  "scenario_type" : "canteen",
+  "shop_name" : "一食堂",
+  "start_time" : "2026-09-20T12:01:12.876123",
+  "state" : "asking",
+  "current_slot_index" : 1,
+  "slots_collected" : {
+    "price_satisfaction" : {
+      "slot_name" : "price_satisfaction",
+      "raw_response" : "我觉得一般",
+      "need_followup" : false,
+      "followup_asked" : false
+    }
+  },
+  "slot_retry_counts" : {
+    "price_satisfaction" : 0
+  },
+  "conversation_history" : [ {
+    "role" : "assistant",
+    "content" : "同学你好！我是校园消费调研助手，想了解一下你对一食堂的用餐体验～"
+  }, {
+    "role" : "assistant",
+    "content" : "你觉得一食堂的价格怎么样？"
+  }, {
+    "role" : "user",
+    "content" : "我觉得一般"
+  }, {
+    "role" : "assistant",
+    "content" : "你对一食堂菜品的口味满意吗？"
+  } ],
+  "awaiting_correction" : false,
+  "correction_notes" : [ ],
+  "invalid_input_count" : 0,
+  "is_complete" : false
+}

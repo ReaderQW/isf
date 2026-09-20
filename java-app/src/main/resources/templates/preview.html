@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${report != null} ? ${report.displayName} : '报告预览'">报告预览</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f5f6fa;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e5e6eb;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { font-size: 1.1rem; color: #1d2129; }
+        main {
+            max-width: 860px;
+            margin: 24px auto;
+            padding: 32px 40px;
+            background: #fff;
+            border: 1px solid #e5e6eb;
+            border-radius: 8px;
+            line-height: 1.7;
+            color: #1d2129;
+        }
+        main h1 { font-size: 1.4rem; margin: 0.8em 0 0.5em; }
+        main h2 { font-size: 1.15rem; margin: 0.9em 0 0.4em; border-bottom: 1px solid #f0f1f3; padding-bottom: 6px; }
+        main h3 { font-size: 1rem; margin: 0.8em 0 0.3em; }
+        main table { border-collapse: collapse; margin: 8px 0; }
+        main th, main td { border: 1px solid #e5e6eb; padding: 6px 14px; font-size: 0.9rem; }
+        main th { background: #fafafa; }
+        main ul { padding-left: 1.4em; }
+        .meta { font-size: 0.85rem; color: #86909c; }
+        .btn {
+            display: inline-block;
+            padding: 6px 14px;
+            border: 1px solid #e5e6eb;
+            border-radius: 6px;
+            background: #fff;
+            color: #1d2129;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover { border-color: #165dff; color: #165dff; }
+    </style>
+</head>
+<body>
+<header>
+    <h1 th:text="${report != null} ? ${report.displayName} : '报告不存在'"></h1>
+    <a class="btn" th:href="@{/owner}">返回列表</a>
+</header>
+<main th:if="${report != null}">
+    <p class="meta">
+        类型：<span th:text="${report.typeLabel}"></span> ｜
+        场景：<span th:text="${report.scenarioType}"></span> ｜
+        店铺：<span th:text="${report.shopName == null ? '未指定' : report.shopName}"></span>
+    </p>
+    <div th:utext="${reportHtml}"></div>
+</main>
+<main th:if="${report == null}">
+    <p>报告不存在或已被删除。</p>
+</main>
+</body>
+</html>

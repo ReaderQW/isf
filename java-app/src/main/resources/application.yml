@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: campus-interview
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8501
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8501}
+  storage:
+    sessions-dir: data/sessions
+    reports-dir: data/reports
+  session-cleanup:
+    max-age-hours: 24
+    interval-minutes: 30
+  llm:
+    api-key: ${LLM_API_KEY:}
+    base-url: ${LLM_BASE_URL:https://api.siliconflow.cn/v1}
+    model: ${LLM_MODEL:deepseek-ai/DeepSeek-V3}
+    timeout-seconds: 30

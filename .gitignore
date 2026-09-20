@@ -1,2 +1,7 @@
 # 忽略 .env 文件
 .env
+
+# Java 重构版构建产物
+java-app/target/
+java-app/.m2repo/
+java-app/boot.log

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏪 商家后台 - 校园消费生态访谈</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e5e6eb;
+            padding: 14px 24px;
+        }
+        header h1 { font-size: 1.2rem; color: #1d2129; }
+        header .caption { font-size: 0.85rem; color: #86909c; margin-top: 4px; }
+        main { max-width: 1100px; margin: 24px auto; padding: 0 24px; }
+        .panel {
+            background: #fff;
+            border: 1px solid #e5e6eb;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f0f1f3; font-size: 0.92rem; }
+        th { color: #4e5969; background: #fafafa; }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .badge.base { background: #e8f3ff; color: #165dff; }
+        .badge.summary { background: #fff3e8; color: #f77234; }
+        .btn {
+            display: inline-block;
+            padding: 6px 14px;
+            border: 1px solid #e5e6eb;
+            border-radius: 6px;
+            background: #fff;
+            color: #1d2129;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover { border-color: #165dff; color: #165dff; }
+        .btn-danger { color: #f53f3f; }
+        .btn-danger:hover { border-color: #f53f3f; }
+        .empty { text-align: center; color: #86909c; padding: 40px 0; }
+        .actions { display: flex; gap: 8px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>🏪 商家后台</h1>
+    <div class="caption">核心版：查看 / 预览 / 删除访谈报告。链接与二维码生成将在后续迭代加入。</div>
+</header>
+<main>
+    <div class="panel">
+        <table>
+            <thead>
+            <tr>
+                <th>标题</th>
+                <th>类型</th>
+                <th>场景</th>
+                <th>店铺</th>
+                <th>创建时间</th>
+                <th style="width: 180px">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${reports.isEmpty()}">
+                <td colspan="6" class="empty">暂无报告。完成一次访谈后，报告会出现在这里。</td>
+            </tr>
+            <tr th:each="r : ${reports}">
+                <td th:text="${r.displayName}"></td>
+                <td><span th:class="'badge ' + ${r.reportType}" th:text="${r.typeLabel}"></span></td>
+                <td th:text="${r.scenarioType}"></td>
+                <td th:text="${r.shopName == null ? '未指定' : r.shopName}"></td>
+                <td th:text="${#temporals.format(r.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+                <td class="actions">
+                    <a class="btn" th:href="@{'/owner/preview/' + ${r.reportId}}">预览</a>
+                    <form style="display:inline" th:action="@{'/owner/delete/' + ${r.reportId}}" method="post"
+                          onsubmit="return confirm('确定删除该报告？此操作不可恢复。')">
+                        <button class="btn btn-danger" type="submit">删除</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
